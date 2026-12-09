@@ -77,8 +77,8 @@ FROM ghcr.io/immich-app/base-server-prod:202511261514@sha256:c04c1c38dd90e53455b
 # Node 24/26 along with a year of ffmpeg/libvips changes, so only the node
 # binary is replaced here, with the 22.x security release (same ABI, 127).
 # Drop this when moving to a newer base image.
-COPY --from=docker.io/library/node:22.23.5-trixie-slim@sha256:68c76cfad89921b927eae28ba21407475e29d0ce450afcdbe70c1532db042b64 /usr/local/bin/node /usr/local/bin/node
-ENV NODE_VERSION=22.23.5
+COPY --from=docker.io/library/node:22.24.0-trixie-slim@sha256:1f371bcad69f2b396b3efcb17f9b577b81292947b8f6c5395f4650347065392a /usr/local/bin/node /usr/local/bin/node
+ENV NODE_VERSION=22.24.0
 
 # The base image's libbrotli1 (1.1.0-2+b7) predates Debian's security update,
 # and every Brotli user in the image links it. It comes from trixie-security,
