@@ -26,7 +26,7 @@ RUN --mount=type=cache,id=pnpm-web,target=/buildcache/pnpm-store \
   SHARP_IGNORE_GLOBAL_LIBVIPS=true pnpm --filter @immich/sdk --filter immich-web --frozen-lockfile --force install && node ./web/custom-build.js && \
   pnpm --filter @immich/sdk --filter immich-web build
 
-FROM nginx:alpine AS web-prod
+FROM nginx:1.31.11-alpine AS web-prod
 
 # Copy built static files from previous stage
 COPY --from=web /usr/src/app/web/build /usr/share/nginx/html
