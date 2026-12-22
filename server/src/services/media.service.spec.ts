@@ -222,8 +222,8 @@ describe(MediaService.name, () => {
   });
 
   describe('handleGenerateThumbnails', () => {
-    let rawBuffer: Buffer;
-    let fullsizeBuffer: Buffer;
+    let rawBuffer: Buffer<ArrayBuffer>;
+    let fullsizeBuffer: Buffer<ArrayBuffer>;
     let extractedBuffer: Buffer;
     let rawInfo: RawImageInfo;
 
